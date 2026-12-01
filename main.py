@@ -49,7 +49,7 @@ def jugar():
     contador = 0  # Aciertos de esta partida
     limite = TIEMPO  
 
- while True:
+    while True:
         palabra = random.choice(PALABRAS) #Elegimos una palabra random de la lista de palabras de arriba
 
         
@@ -67,13 +67,19 @@ def jugar():
         if tardado > limite or respuesta.strip().lower() != palabra:
             break
         contador += 1
+
         # Funcion que calcula si hemos superado la ronda o no
         if contador % AUMENTO_DIFICULTAD == 0 and limite > TIEMPO_MINIMO:
             nuevo = max(limite - RECORTE, TIEMPO_MINIMO)
-            pregunta = (f"\n¡"+contador +"aciertos! ¿Quieres subir la dificultad?\n"
+            pregunta = (f"\n¡{contador} aciertos! ¿Quieres subir la dificultad?\n"
                         f"Tiempo: {limite:.2f}s -> {nuevo:.2f}s (s/n): ")
-            if input(pregunta).strip().lower() == "s":
+            eleccion = input(pregunta).strip().lower()
+            if eleccion == "s":
                 limite = nuevo
+                print(f"\nDificultad subida. Nuevo tiempo: {limite:.2f}s")
+            else:
+                print(f"\nSigues con {limite:.2f}s")
+            time.sleep(1.2) 
 
     print(f"\n¡Has perdido! Aciertos: {contador}")
     return contador
