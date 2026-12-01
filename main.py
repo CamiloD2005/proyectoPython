@@ -34,6 +34,7 @@ def limpiar_pantalla():
     #Borrado de consola (segun he leido se escbire cls en Windows, y se escribe clear en el resto).
     os.system("cls" if os.name == "nt" else "clear")
 
+#Menu principal
 MENU = ("=== JUEGO DE REFLEJOS ===\n"
         "1. Jugar\n"
         "2. Ver ranking\n"
@@ -42,3 +43,38 @@ MENU = ("=== JUEGO DE REFLEJOS ===\n"
         "5. Eliminar puntuación\n"
         "6. Añadir puntuación a mano\n"
         "7. Salir\n")
+
+def jugar():
+    #Vamos a usar un contador que cuando cumplamos nuestro objetivo, aumente dentro de un limite de tiempo impuesto arriba en el codigo
+    contador = 0  # Aciertos de esta partida
+    limite = TIEMPO  
+
+ while True:
+        palabra = random.choice(PALABRAS) #Elegimos una palabra random de la lista de palabras de arriba
+
+        
+        limpiar_pantalla() #Limpiamos la pantalla con la funcion mencionada anteriormente
+        print("Aciertos:"+ contador+"\n\nPrepárate...")
+        time.sleep(random.uniform(2, 7))  # Tiempo de espera aleatorio antes de que empiece el juego
+
+        
+        limpiar_pantalla() #(de nuevo) limpiamos la pantalla
+        inicio = time.time()
+        respuesta = input("Aciertos: " + contador + "  |  Tiempo: " + limite + "s\n\n"
+                  + ">>> Escribe: " + palabra + "\n> ")
+        tardado = time.time() - inicio
+
+        if tardado > limite or respuesta.strip().lower() != palabra:
+            break
+        contador += 1
+
+        # Funcion que calcula si hemos superado la ronda o no
+        if contador % AUMENTO_DIFICULTAD == 0 and limite > TIEMPO_MINIMO:
+            nuevo = max(limite - RECORTE, TIEMPO_MINIMO)
+            pregunta = ("\n¡" + str(contador) + " aciertos! ¿Quieres subir la dificultad?\n"
+                "Tiempo: " + str(round(limite, 2)) + "s -> " + str(round(nuevo, 2)) + "s (s/n): ")
+            if input(pregunta).strip().lower() == "s":
+                limite = nuevo
+
+    print(f"\n¡Has perdido! Aciertos: {contador}")
+    return contador
