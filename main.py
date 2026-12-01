@@ -1,6 +1,6 @@
-import time
+import os
 import random
-import os #añadido para poder limpiar pantalla cuando se juega
+import time
 
 PALABRAS = [
     "lorem", "ipsum", "dolor", "sit", "amet",
@@ -13,15 +13,14 @@ PALABRAS = [
     "cillum", "fugiat", "nulla", "pariatur", "excepteur",
     "sint", "occaecat", "cupidatat", "non", "proident",
     "sunt", "culpa", "qui", "officia", "deserunt",
-] #Palabras cambiadas porque era demasiado rollo implementar todo, mejor usar lorem ipsum como base
-
-TIEMPO = 6           # Segundos iniciales para responder
-ACIERTOS_SUBIDA = 7   # Cada cuántos aciertos se ofrece subir la dificultad
-RECORTE = 0.5        # Segundos que se restan al subir la dificultad
-TIEMPO_MINIMO = 2     # El tiempo nunca baja de aquí
+]
+TIEMPO = 10            # Segundos iniciales para responder
+AUMENTO_DIFICULTAD = 7   # Cada cuántos aciertos se ofrece subir la dificultad
+RECORTE = 0.75        # Segundos que se restan al subir la dificultad
+TIEMPO_MINIMO = 4     # El tiempo nunca baja de aquí
 
 # Menú completo en un solo texto, usando \n para separar las líneas
-MENU = ("=== JUEGO DE REFLEJOS ===\n"
+MENU = ("=== JUEGO DE REFLEJOS (LOREM IPSUM EDITION)===\n"
         "1. Jugar\n"
         "2. Ver ranking\n"
         "3. Buscar puntuación\n"
@@ -29,23 +28,20 @@ MENU = ("=== JUEGO DE REFLEJOS ===\n"
         "5. Eliminar puntuación\n"
         "6. Añadir puntuación a mano\n"
         "7. Salir\n")
+
 
 def limpiar_pantalla():
-    #Borrado de consola (segun he leido se escbire cls en Windows, y se escribe clear en el resto).
+    """Borra la consola (cls en Windows, clear en el resto)."""
     os.system("cls" if os.name == "nt" else "clear")
 
-#Menu principal
-MENU = ("=== JUEGO DE REFLEJOS ===\n"
-        "1. Jugar\n"
-        "2. Ver ranking\n"
-        "3. Buscar puntuación\n"
-        "4. Modificar puntuación\n"
-        "5. Eliminar puntuación\n"
-        "6. Añadir puntuación a mano\n"
-        "7. Salir\n")
+
+def pausa():
+    """Su unico uso sera una vez acabe la partida nos de la instruccion para poder volver al menu y no quedarnos estancados"""
+    input("\nPulsa ENTER para volver al menú...")
+
 
 def jugar():
-    #Vamos a usar un contador que cuando cumplamos nuestro objetivo, aumente dentro de un limite de tiempo impuesto arriba en el codigo
+    """Vamos a usar un contador que cuando cumplamos nuestro objetivo, aumente dentro de un limite de tiempo impuesto arriba en el codigo"""
     contador = 0  # Aciertos de esta partida
     limite = TIEMPO  
 
