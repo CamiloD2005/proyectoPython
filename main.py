@@ -29,3 +29,16 @@ MENU = ("=== JUEGO DE REFLEJOS ===\n"
         "5. Eliminar puntuación\n"
         "6. Añadir puntuación a mano\n"
         "7. Salir\n")
+
+def limpiar_pantalla():
+    #Borrado de consola (segun he leido se escbire cls en Windows, y se escribe clear en el resto).
+    os.system("cls" if os.name == "nt" else "clear")
+
+MENU = ("=== JUEGO DE REFLEJOS ===\n"
+        "1. Jugar\n"
+        "2. Ver ranking\n"
+        "3. Buscar puntuación\n"
+        "4. Modificar puntuación\n"
+        "5. Eliminar puntuación\n"
+        "6. Añadir puntuación a mano\n"
+        "7. Salir\n")
