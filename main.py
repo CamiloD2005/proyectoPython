@@ -54,7 +54,7 @@ def jugar():
 
         
         limpiar_pantalla() #Limpiamos la pantalla con la funcion mencionada anteriormente
-        print("Aciertos:"+ contador+"\n\nPrepárate...")
+        print(f"Aciertos:\n {contador}\n\nPrepárate...")
         time.sleep(random.uniform(2, 7))  # Tiempo de espera aleatorio antes de que empiece el juego
 
         
