@@ -79,3 +79,59 @@ def jugar():
 
     print(f"\n¡Has perdido! Aciertos: {contador}")
     return contador
+
+
+def insertar_elemento(datos, puntos=None):
+   
+
+
+def buscar_elemento(datos):
+    
+
+
+def modificar_elemento(datos):
+   
+
+
+def eliminar_elemento(datos):
+    
+
+
+def mostrar_todos(datos):
+   
+
+
+def main():
+    """Bucle del menú: se repite hasta que el usuario elige salir."""
+    datos = []  # Aquí se guardan las puntuaciones
+
+    while True:
+        limpiar_pantalla()
+        opcion = input(MENU + "\nElige una opción: ").strip()
+        limpiar_pantalla()
+
+        if opcion == "1":
+            puntos = jugar()
+            if input("¿Guardar en el ranking? (s/n): ").strip().lower() == "s":
+                insertar_elemento(datos, puntos)
+        elif opcion == "2":
+            mostrar_todos(datos)
+        elif opcion == "3":
+            buscar_elemento(datos)
+        elif opcion == "4":
+            modificar_elemento(datos)
+        elif opcion == "5":
+            eliminar_elemento(datos)
+        elif opcion == "6":
+            insertar_elemento(datos)
+        elif opcion == "7":
+            print("¡Hasta pronto!")
+            break
+        else:
+            print("Opción no válida.")
+
+        pausa()  # Para que dé tiempo a leer antes de limpiar la pantalla
+
+
+if __name__ == "__main__":
+    main()
