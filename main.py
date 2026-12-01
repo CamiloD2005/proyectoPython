@@ -14,3 +14,18 @@ PALABRAS = [
     "sint", "occaecat", "cupidatat", "non", "proident",
     "sunt", "culpa", "qui", "officia", "deserunt",
 ] #Palabras cambiadas porque era demasiado rollo implementar todo, mejor usar lorem ipsum como base
+
+TIEMPO = 6           # Segundos iniciales para responder
+ACIERTOS_SUBIDA = 7   # Cada cuántos aciertos se ofrece subir la dificultad
+RECORTE = 0.5        # Segundos que se restan al subir la dificultad
+TIEMPO_MINIMO = 2     # El tiempo nunca baja de aquí
+
+# Menú completo en un solo texto, usando \n para separar las líneas
+MENU = ("=== JUEGO DE REFLEJOS ===\n"
+        "1. Jugar\n"
+        "2. Ver ranking\n"
+        "3. Buscar puntuación\n"
+        "4. Modificar puntuación\n"
+        "5. Eliminar puntuación\n"
+        "6. Añadir puntuación a mano\n"
+        "7. Salir\n")
