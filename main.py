@@ -60,19 +60,18 @@ def jugar():
         
         limpiar_pantalla() #(de nuevo) limpiamos la pantalla
         inicio = time.time()
-        respuesta = input("Aciertos: " + contador + "  |  Tiempo: " + limite + "s\n\n"
-                  + ">>> Escribe: " + palabra + "\n> ")
+        respuesta = input(f"Aciertos: {contador}  |  Tiempo: {limite:.2f}s\n\n"
+                          f">>> Escribe: {palabra}\n> ")
         tardado = time.time() - inicio
 
         if tardado > limite or respuesta.strip().lower() != palabra:
             break
         contador += 1
-
         # Funcion que calcula si hemos superado la ronda o no
         if contador % AUMENTO_DIFICULTAD == 0 and limite > TIEMPO_MINIMO:
             nuevo = max(limite - RECORTE, TIEMPO_MINIMO)
-            pregunta = ("\n¡" + str(contador) + " aciertos! ¿Quieres subir la dificultad?\n"
-                "Tiempo: " + str(round(limite, 2)) + "s -> " + str(round(nuevo, 2)) + "s (s/n): ")
+            pregunta = (f"\n¡"+contador +"aciertos! ¿Quieres subir la dificultad?\n"
+                        f"Tiempo: {limite:.2f}s -> {nuevo:.2f}s (s/n): ")
             if input(pregunta).strip().lower() == "s":
                 limite = nuevo
 
