@@ -82,23 +82,74 @@ def jugar():
 
 
 def insertar_elemento(datos, puntos=None):
-   
+   """Añade una puntuación a la lista.
+
+    Si no recibe 'puntos', los pide por teclado. Valida que sea un
+    número entero mayor o igual que 0.
+    """
+    try:
+        if puntos is None:
+            puntos = int(input("Puntuación a añadir: "))
+        if puntos < 0:
+            raise ValueError
+    except ValueError:
+        print("Error: debe ser un número entero positivo.")
+        return
+
+    datos.append(puntos)
+    datos.sort(reverse=True)  # De mayor a menor
+    print("Puntuación guardada.")
 
 
 def buscar_elemento(datos):
-    
+    """Busca una puntuación y dice en qué posiciones del ranking aparece."""
+    try:
+        valor = int(input("Puntuación a buscar: "))
+    except ValueError:
+        print("Error: debes escribir un número.")
+        return
+
+    posiciones = [i + 1 for i, p in enumerate(datos) if p == valor]
+    print(f"Posiciones: {posiciones}" if posiciones else "No está en el ranking.")
 
 
 def modificar_elemento(datos):
-   
+   """Cambia una puntuación, elegida por su posición en el ranking."""
+    mostrar_todos(datos)
+    try:
+        posicion = int(input("\nNº a modificar: "))
+        datos[posicion - 1] = int(input("Nuevo valor: "))  # Hay que tener cuidado porque si el numero es 0, dará indexError
+        datos.sort(reverse=True)
+        print("Puntuación modificada.")
+    except ValueError:
+        print("Error: debes escribir números enteros.")
+    except IndexError:
+        print("Error: no existe esa posición.")
 
 
 def eliminar_elemento(datos):
-    
+    """Elimina una puntuación, elegida por su posición en el ranking."""
+    mostrar_todos(datos)
+    try:
+        posicion = int(input("\nNº a eliminar: "))
+        if posicion < 1:
+            raise IndexError
+        datos.pop(posicion - 1)  # Puede dar IndexError
+        print("Puntuación eliminada.")
+    except ValueError:
+        print("Error: debes escribir un número.")
+    except IndexError:
+        print("Error: no existe esa posición.")
 
 
 def mostrar_todos(datos):
-   
+   """Imprime el ranking numerado con un solo print."""
+    if not datos:
+        print("El ranking está vacío.")
+        return
+    # join une todas las líneas separadas por \n en un solo texto
+    lineas = [f"{i}. {p} aciertos" for i, p in enumerate(datos, start=1)]
+    print("=== RANKING ===\n" + "\n".join(lineas))
 
 
 def main():
